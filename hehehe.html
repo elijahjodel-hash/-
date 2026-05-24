@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowers For You?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffb6c1;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        #noBtn {
+            background-color: #ff4d4d;
+            color: white;
+        }
+
+        #yesBtn {
+            background-color: #00cc00;
+            color: white;
+        }
+
+        #yesBtn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="bear-img" src="https://media.tenor.com/8QzXn-w50r0AAAAi/milk-and-mocha-bear.gif" alt="Cute Bear">
+        <h1 id="question">Flowers For You?</h1>
+        
+        <div class="btn-group">
+            <button id="noBtn">No</button>
+            <button id="yesBtn">Yes</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const bearImg = document.getElementById('bear-img');
+        const questionText = document.getElementById('question');
+
+        const moveNoBtn = () => {
+            const randomX = Math.floor(Math.random() * 60) + 10; 
+            const randomY = Math.floor(Math.random() * 60) + 10;
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}%`;
+            noBtn.style.top = `${randomY}%`;
+        };
+
+        noBtn.addEventListener('touchstart', (event) => {
+            event.preventDefault();
+            moveNoBtn();
+        });
+
+        noBtn.addEventListener('mouseenter', moveNoBtn);
+
+        noBtn.addEventListener('click', (event) => {
+            event.preventDefault();
+            moveNoBtn();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            questionText.innerText = "Yay! ❤️";
+            noBtn.style.display = 'none';
+            yesBtn.style.display = 'none';
+            bearImg.src = "https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif";
+        });
+    </script>
+</body>
+</html>
